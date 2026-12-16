@@ -1,0 +1,116 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'security' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+@use 'lock/lock';
+@use 'shield/shield';
+
+.ModsSecurity {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.ModsSecurity__Heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.ModsSecurity__SwitchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.ModsSecurity__Table {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: 13px;
+}
+
+.ModsSecurity__TableRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+
+  dt {
+    color: var(--axo-color-label-secondary);
+  }
+
+  dd {
+    margin: 0;
+    text-align: end;
+    overflow-wrap: anywhere;
+  }
+}
+
+.ModsSecurity__List {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsSecurity__ListRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.ModsSecurity__ListTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ModsSecurity__ListMeta {
+  color: var(--axo-color-label-secondary);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+// Kilit ekranı (lockScreen.dom.ts): her şeyin üstünde, tamamen opak.
+.ModsLockScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--axo-color-surface-primary, #fff);
+  color: var(--axo-color-label-primary, #000);
+  // Radix modal diyalogları body'ye pointer-events: none koyuyor; miras alma.
+  pointer-events: auto;
+  -webkit-app-region: drag;
+}
+
+.ModsLockScreen__Form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(320px, 100%);
+  -webkit-app-region: no-drag;
+}
+
+.ModsLockScreen__Title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ModsLockScreen__Label {
+  font-size: 13px;
+  color: var(--axo-color-label-secondary, #555);
+}

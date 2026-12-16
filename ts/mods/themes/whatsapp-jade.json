@@ -1,0 +1,43 @@
+{
+  "name": "WhatsApp Jade",
+  "author": "signal-mods",
+  "light": {
+    "background": "#EFEAE2",
+    "surface": "#FFFFFF",
+    "header": "#075E54",
+    "headerText": "#FFFFFF",
+    "text": "#142D29",
+    "secondaryText": "#506660",
+    "accent": "#00745C",
+    "incomingBubble": "#FFFFFF",
+    "incomingText": "#142D29",
+    "incomingMeta": "#506660",
+    "incomingLink": "#00745C",
+    "outgoingBubble": "#D9FDD3",
+    "outgoingText": "#112B22",
+    "outgoingMeta": "#456452",
+    "outgoingLink": "#00634D"
+  },
+  "dark": {
+    "background": "#0B141A",
+    "surface": "#111B21",
+    "header": "#202C33",
+    "headerText": "#E9EDEF",
+    "text": "#E9EDEF",
+    "secondaryText": "#A8BBC5",
+    "accent": "#46D6B2",
+    "incomingBubble": "#202C33",
+    "incomingText": "#E9EDEF",
+    "incomingMeta": "#A8BBC5",
+    "incomingLink": "#46D6B2",
+    "outgoingBubble": "#005C4B",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#B5E5DC",
+    "outgoingLink": "#B0FFED"
+  },
+  "radius": {
+    "bubble": 9,
+    "tail": 2
+  },
+  "density": "normal"
+}

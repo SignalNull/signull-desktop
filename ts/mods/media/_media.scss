@@ -1,0 +1,191 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'media' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.ModsMedia__Item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ModsMedia__Row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModsMedia__Label {
+  font-weight: 600;
+}
+
+.ModsMedia__Number {
+  flex: 0 0 96px;
+}
+
+.ModsMedia__FileButton {
+  align-self: flex-start;
+}
+
+.ModsMedia__GifGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsMedia__GifCell {
+  position: relative;
+}
+
+.ModsMedia__GifSend {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--axo-color-border-secondary);
+  border-radius: 8px;
+  background: var(--axo-color-fill-secondary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--axo-color-fill-accent);
+  }
+}
+
+.ModsMedia__GifImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ModsMedia__GifRemove {
+  position: absolute;
+  top: 4px;
+  inset-inline-end: 4px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-primary);
+  line-height: 22px;
+  cursor: pointer;
+}
+
+.ModsScreenshot {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  cursor: crosshair;
+  pointer-events: auto;
+  user-select: none;
+  touch-action: none;
+}
+
+.ModsScreenshot__Image {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.ModsScreenshot__Selection {
+  display: none;
+  position: fixed;
+  border: 2px solid var(--axo-color-fill-accent);
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 40%);
+  pointer-events: none;
+}
+
+.ModsScreenshot__Hint {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  margin: 0;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-primary);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+// 126-129: Lightbox
+.ModsLightbox--zoomed {
+  cursor: grab;
+  touch-action: none;
+
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.ModsLightbox__Toolbar {
+  position: fixed;
+  // Başlıkta isim ile düğmeler arası; video kontrollerinin üstüne binmesin
+  top: 20px;
+  left: 50%;
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 70%);
+  color: #fff;
+  transform: translateX(-50%);
+}
+
+.ModsLightbox__Group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
+.ModsLightbox__Field {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ModsLightbox__Button {
+  padding: 4px 12px;
+  border: 1px solid rgb(255 255 255 / 40%);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--axo-color-fill-accent);
+  }
+}
+
+// 130: konum verisi bilgisi
+.ModsMedia__Note {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  z-index: 100000;
+  max-width: min(480px, 90vw);
+  margin: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--axo-color-border-primary);
+  border-radius: 8px;
+  background: var(--axo-color-surface-tertiary);
+  color: var(--axo-color-label-primary);
+  transform: translateX(-50%);
+  pointer-events: none;
+
+  &--warning {
+    outline: 2px solid var(--axo-color-fill-destructive);
+  }
+}

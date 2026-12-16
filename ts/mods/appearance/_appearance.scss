@@ -1,0 +1,424 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'appearance' grubu stilleri. Bkz. ts/mods/AGENTS.md
+// Her kural <html> üzerindeki bir data-mods-* özniteliğine bağlı; öznitelik
+// yoksa Signal'in davranışı aynen kalır. Değerler (font, renk, blur) renderer
+// modunun enjekte ettiği <style id="signal-mods-appearance"> içindeki
+// --mods-* değişkenlerinden gelir (bkz. prefs.std.ts).
+
+// 2. Yazı tipi: aile tüm arayüzde, boyut ve satır aralığı mesaj metninde.
+// Kod/eş aralıklı alanlar Signal'in fontunda kalır.
+html[data-mods-font] body,
+html[data-mods-font]
+  body
+  *:not(
+    code,
+    pre,
+    kbd,
+    samp,
+    [class*='monospace'],
+    [class*='axo-symbol'],
+    [class*='TextAttachment']
+  ) {
+  font-family: var(--mods-font-family, inherit);
+}
+
+html[data-mods-font] body .module-message__text {
+  font-size: var(--mods-font-size);
+  line-height: var(--mods-line-height);
+}
+
+// 6. Sohbet arka planı: zaman çizelgesinin arkasında, blur'lu ve karartılmış.
+html[data-mods-background] body .ConversationView__pane {
+  isolation: isolate;
+  overflow: hidden;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  &::before {
+    // Kenarlarda blur'un saydam halesi görünmesin diye taşır.
+    inset: calc(var(--mods-bg-blur, 0px) * -2);
+    background: var(--mods-bg-image) center / cover no-repeat;
+    filter: blur(var(--mods-bg-blur, 0px));
+  }
+
+  &::after {
+    background: rgb(0 0 0 / var(--mods-bg-dim, 0));
+  }
+}
+
+// 10. Okundu tiki: renk sadece okundu/görüldü durumunda.
+html[data-mods-ticks]
+  body
+  .module-message__metadata__status-icon:is(
+    .module-message__metadata__status-icon--read,
+    .module-message__metadata__status-icon--viewed
+  ) {
+  color: var(--mods-tick-color);
+  background-color: var(--mods-tick-color);
+}
+
+// Şekil "dots": gönderildi = halka, iletildi = 1 nokta, okundu = 2 nokta.
+html[data-mods-ticks='dots'] body .module-message__metadata__status-icon {
+  &:is(
+    .module-message__metadata__status-icon--sent,
+    .module-message__metadata__status-icon--delivered,
+    .module-message__metadata__status-icon--read,
+    .module-message__metadata__status-icon--viewed
+  ) {
+    -webkit-mask: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+  }
+
+  &.module-message__metadata__status-icon--sent {
+    background-image: radial-gradient(
+      circle,
+      transparent 2.5px,
+      currentColor 3px,
+      currentColor 4px,
+      transparent 4.5px
+    );
+  }
+
+  &.module-message__metadata__status-icon--delivered {
+    background-image: radial-gradient(
+      circle at 33% 50%,
+      currentColor 4px,
+      transparent 4.5px
+    );
+  }
+
+  &.module-message__metadata__status-icon--read,
+  &.module-message__metadata__status-icon--viewed {
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        circle at 25% 50%,
+        var(--mods-tick-color) 4px,
+        transparent 4.5px
+      ),
+      radial-gradient(
+        circle at 75% 50%,
+        var(--mods-tick-color) 4px,
+        transparent 4.5px
+      );
+  }
+}
+
+// 11. "Yazıyor…" animasyonu varyantları.
+html[data-mods-typing]
+  body
+  .module-typing-animation__dot.module-typing-animation__dot {
+  animation-duration: 1200ms;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+html[data-mods-typing='wave']
+  body
+  .module-typing-animation__dot.module-typing-animation__dot {
+  animation-name: mods-typing-wave;
+}
+
+html[data-mods-typing='pulse']
+  body
+  .module-typing-animation__dot.module-typing-animation__dot {
+  animation-name: mods-typing-pulse;
+  animation-delay: 0ms;
+}
+
+html[data-mods-typing='static']
+  body
+  .module-typing-animation__dot.module-typing-animation__dot {
+  animation: none;
+  opacity: 0.8;
+}
+
+@keyframes mods-typing-wave {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.5;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes mods-typing-pulse {
+  0%,
+  100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+
+// 14. Sıfır animasyon: CSS animasyon ve geçişleri anında biter.
+// animationend/transitionend olayları yine tetiklensin diye 0 değil 0.01ms.
+html[data-mods-no-anim] *,
+html[data-mods-no-anim] *::before,
+html[data-mods-no-anim] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0ms !important;
+  scroll-behavior: auto !important;
+}
+
+// 16. Mesaj hover efektleri: fareyle üstüne gelince düğmeler çıkmaz.
+// Klavye odağı ve açık menü durumu korunur (erişilebilirlik).
+html[data-mods-no-hover]
+  body
+  .module-message:hover:not(:focus-visible, :has(:focus-visible))
+  .module-message__buttons:not(:has([data-axo-dropdownmenu-state='open'])) {
+  opacity: 0;
+}
+
+// 71. Omuz sörfü: açık sohbet listedeyse mesajlar blur'lu, üstüne gelince açılır.
+// Sohbet listesindeki önizleme kuralları id'ye bağlı olduğu için enjekte edilir.
+html[data-mods-shoulder-open] body .ConversationView__timeline {
+  .module-message__container,
+  .module-message__author,
+  .module-message__metadata {
+    filter: blur(8px);
+    transition: filter 120ms;
+  }
+
+  .module-message:is(:hover, :focus-within) {
+    .module-message__container,
+    .module-message__author,
+    .module-message__metadata {
+      filter: none;
+    }
+  }
+}
+
+html[data-mods-shoulder-open] body .module-ConversationHeader__header__info {
+  filter: blur(8px);
+
+  &:hover {
+    filter: none;
+  }
+}
+
+// 7. Avatar şekli: Signal'in Avatar'ı (sohbet listesi, zaman çizelgesi, başlık)
+// ve AxoAvatar (Root: contain-layout, Content: contain-strict). Rozet yuvarlak kalır.
+html[data-mods-avatar-shape='rounded'] {
+  --mods-avatar-radius: 28%;
+}
+
+html[data-mods-avatar-shape='square'] {
+  --mods-avatar-radius: 0;
+}
+
+html[data-mods-avatar-shape]
+  body
+  :is(
+    .module-Avatar__contents,
+    .module-Avatar--with-story,
+    .contain-layout.rounded-full,
+    .contain-strict.rounded-full,
+    .contain-strict.rounded-full .rounded-full
+  ) {
+  border-radius: var(--mods-avatar-radius);
+}
+
+// 8. Avatar boyutu: Signal boyutu satır içi stil olarak verir; zoom içerikle
+// (baş harfler, rozet) birlikte ölçekler.
+html[data-mods-avatar-size-list]
+  body
+  .module-conversation-list__item--contact-or-conversation__avatar-container
+  > .module-Avatar {
+  zoom: var(--mods-avatar-zoom-list, 1);
+}
+
+html[data-mods-avatar-size-timeline]
+  body
+  :is(
+    .module-message__author-avatar-container,
+    .module-message__typing-avatar
+  ) {
+  zoom: var(--mods-avatar-zoom-timeline, 1);
+}
+
+// 9. Minimal sohbet listesi: avatar yok. Dar listede (sadece avatar) dokunulmaz.
+html[data-mods-list-no-avatar]
+  body
+  .module-conversation-list:not(.module-conversation-list--width-narrow)
+  .module-conversation-list__item--contact-or-conversation__avatar-container {
+  display: none;
+}
+
+html[data-mods-list-no-avatar]
+  body
+  .module-conversation-list:not(.module-conversation-list--width-narrow)
+  .module-conversation-list__item--contact-or-conversation__content {
+  margin-inline-start: 0;
+}
+
+// 12. Kaydırma çubukları. "classic": Signal'in üstüne gelince gösterme
+// davranışı yerine her zaman görünür, normal kalınlıkta.
+html[data-mods-scrollbar='thin'] * {
+  scrollbar-width: thin !important;
+}
+
+html[data-mods-scrollbar='hidden'] * {
+  scrollbar-width: none !important;
+}
+
+html[data-mods-scrollbar='classic'] * {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
+}
+
+// 15. Okunmamış rozeti: sohbet listesi ve NavTabs (sekme ikonları).
+html[data-mods-badge]
+  body
+  :is(
+    .module-conversation-list__item--contact-or-conversation__unread-indicator,
+    .NavTabs__ItemUnreadBadge,
+    .NavTabs__ItemUpdateBadge
+  ) {
+  background: var(--mods-badge-color);
+  color: var(--mods-badge-text);
+}
+
+html[data-mods-badge='square']
+  body
+  :is(
+    .module-conversation-list__item--contact-or-conversation__unread-indicator,
+    .NavTabs__ItemUnreadBadge
+  ) {
+  border-radius: 3px;
+}
+
+// "dot": sayı gizli, küçük nokta (sayı ekran okuyucu için DOM'da kalır).
+html[data-mods-badge='dot']
+  body
+  :is(
+    .module-conversation-list__item--contact-or-conversation__unread-indicator,
+    .NavTabs__ItemUnreadBadge
+  ) {
+  height: 10px;
+  min-width: 10px;
+  width: 10px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 0;
+  align-self: center;
+
+  * {
+    display: none;
+  }
+}
+
+// 16. Bağlantı önizleme kartı.
+html[data-mods-link-preview='compact'] body .module-message__link-preview {
+  // Büyük resim gizli; küçük resim küçülür, açıklama tek satır.
+  > :not(.module-message__link-preview__content) {
+    display: none;
+  }
+
+  .module-message__link-preview__content > :has(img) {
+    zoom: 0.6;
+  }
+
+  .module-message__link-preview__description {
+    -webkit-line-clamp: 1;
+  }
+}
+
+html[data-mods-link-preview='large'] body .module-message__link-preview {
+  .module-message__link-preview__content > :has(img) {
+    zoom: 1.4;
+  }
+
+  .module-message__link-preview__title {
+    font-size: 1.15em;
+  }
+
+  .module-message__link-preview__description {
+    -webkit-line-clamp: unset;
+  }
+}
+
+html[data-mods-link-preview='title'] body .module-message__link-preview {
+  > :not(.module-message__link-preview__content),
+  .module-message__link-preview__content
+    > :not(.module-message__link-preview__text),
+  .module-message__link-preview__description,
+  .module-message__link-preview__footer {
+    display: none;
+  }
+}
+
+// Yan panel "Görünüm" bölümü (AppearanceSection.dom.tsx).
+.ModsAppearance {
+  gap: 16px;
+}
+
+.ModsAppearance__Group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.ModsAppearance__Row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModsAppearance__RowLabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ModsAppearance__Field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ModsAppearance__Range {
+  width: 100%;
+  accent-color: var(--axo-color-fill-accent);
+}
+
+.ModsAppearance__Color {
+  width: 48px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--axo-color-border-primary);
+  border-radius: 6px;
+  background: none;
+}
+
+.ModsAppearance__List {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

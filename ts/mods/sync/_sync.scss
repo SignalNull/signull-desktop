@@ -1,0 +1,78 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// Yan panel bölümü (SyncSection.dom.tsx)
+.SyncMods__Row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.SyncMods__Row > :last-child {
+  flex-shrink: 0;
+}
+
+.SyncMods__RowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.SyncMods__Stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 12px;
+  margin: 0;
+  font-size: 13px;
+
+  dt {
+    color: var(--axo-color-label-secondary);
+  }
+
+  dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}
+
+// Backlog ilerleme göstergesi (progress.dom.ts)
+.SyncMods__Progress {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-end: 24px;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 16px;
+  background: var(--axo-color-surface-secondary);
+  color: var(--axo-color-label-primary);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.SyncMods__Spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--axo-color-border-primary);
+  border-top-color: var(--axo-color-fill-accent);
+  border-radius: 50%;
+  animation: SyncMods--spin 800ms linear infinite;
+}
+
+@keyframes SyncMods--spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .SyncMods__Spinner {
+    animation: none;
+  }
+}

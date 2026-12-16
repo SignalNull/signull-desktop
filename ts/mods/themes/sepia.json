@@ -1,0 +1,40 @@
+{
+  "name": "Sepya",
+  "author": "signal-mods",
+  "light": {
+    "background": "#F4ECD8",
+    "surface": "#EFE4C8",
+    "header": "#E8DCC0",
+    "headerText": "#4A3A2A",
+    "incomingBubble": "#FBF6E9",
+    "incomingBorder": "#DCCBA8",
+    "incomingText": "#3E2F23",
+    "incomingMeta": "#8A7560",
+    "incomingLink": "#8B4A1C",
+    "outgoingBubble": "#DCC9A3",
+    "outgoingText": "#3E2F23",
+    "outgoingMeta": "#6E5A45",
+    "outgoingLink": "#6B3410",
+    "accent": "#8B5E34",
+    "text": "#3E2F23",
+    "secondaryText": "#7A6652"
+  },
+  "dark": {
+    "background": "#2A2118",
+    "surface": "#33291E",
+    "header": "#33291E",
+    "headerText": "#EADBC0",
+    "incomingBubble": "#3A2F23",
+    "incomingText": "#EADBC0",
+    "incomingMeta": "#B09B7E",
+    "incomingLink": "#E0B07A",
+    "outgoingBubble": "#6B4F2E",
+    "outgoingText": "#F6EBD5",
+    "outgoingMeta": "#D6C2A0",
+    "outgoingLink": "#FFD9A8",
+    "accent": "#C8955B",
+    "text": "#EADBC0",
+    "secondaryText": "#B09B7E"
+  },
+  "radius": { "bubble": 12 }
+}

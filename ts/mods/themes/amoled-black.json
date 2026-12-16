@@ -1,0 +1,40 @@
+{
+  "name": "AMOLED Siyah",
+  "author": "signal-mods",
+  "light": {
+    "background": "#000000",
+    "surface": "#000000",
+    "header": "#000000",
+    "headerText": "#FFFFFF",
+    "incomingBubble": "#141414",
+    "incomingBorder": "#262626",
+    "incomingText": "#F2F2F2",
+    "incomingMeta": "#9A9A9A",
+    "incomingLink": "#7EB6FF",
+    "outgoingBubble": "#1B3A66",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#B8C7DD",
+    "outgoingLink": "#CFE2FF",
+    "accent": "#4C8DF6",
+    "text": "#FFFFFF",
+    "secondaryText": "#9A9A9A"
+  },
+  "dark": {
+    "background": "#000000",
+    "surface": "#000000",
+    "header": "#000000",
+    "headerText": "#FFFFFF",
+    "incomingBubble": "#141414",
+    "incomingBorder": "#262626",
+    "incomingText": "#F2F2F2",
+    "incomingMeta": "#9A9A9A",
+    "incomingLink": "#7EB6FF",
+    "outgoingBubble": "#1B3A66",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#B8C7DD",
+    "outgoingLink": "#CFE2FF",
+    "accent": "#4C8DF6",
+    "text": "#FFFFFF",
+    "secondaryText": "#9A9A9A"
+  }
+}

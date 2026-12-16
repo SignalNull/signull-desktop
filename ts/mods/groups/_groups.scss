@@ -1,0 +1,85 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'groups' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.ModsGroups__Fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.ModsGroups__Check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ModsGroups__Members,
+.ModsGroups__Messages,
+.ModsGroups__Activity {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsGroups__Activity {
+  padding-inline-start: 20px;
+  list-style: decimal;
+}
+
+.ModsGroups__Member {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-block-end: 8px;
+  border-block-end: 1px solid var(--axo-color-border-primary);
+}
+
+.ModsGroups__MemberName {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.ModsGroups__MemberActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ModsGroups__Badge {
+  padding: 0 6px;
+  border-radius: 8px;
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-secondary);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.ModsGroups__MessageButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-primary);
+  text-align: start;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--axo-color-fill-secondary-pressed);
+  }
+}

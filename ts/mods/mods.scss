@@ -1,0 +1,299 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+@use '../../stylesheets/mixins';
+@use 'appearance/appearance';
+@use 'appearance/studio';
+@use 'notifications/notifications';
+@use 'chatlist/chatlist';
+@use 'organize/organize';
+@use 'search/search';
+@use 'media/media';
+@use 'security/security';
+@use 'devtools/devtools';
+@use 'privacy/privacy';
+@use 'messages/messages';
+@use 'calls/calls';
+@use 'groups/groups';
+@use 'core/core';
+@use 'menu';
+@use 'pages';
+@use 'appearance/layout';
+@use 'sync/sync';
+@use 'update/update';
+
+// Mod stilleri. Signal'in CSS değişkenlerini (--...) override etmeyi tercih et;
+// sınıf adlarına bağlı kurallar upstream güncellemesinde daha kolay kırılır.
+//
+// Not: bu dosya manifest.scss'in en başında yüklenir (kanca satırı upstream'in
+// sık değiştirdiği dosya sonunda çakışma çıkarmasın diye). Bu yüzden kuralların
+// Signal'inkileri ezmesi için seçiciyi güçlendir, ör. `html .module-foo` veya
+// değişkenler için `:root:root, html body.light-theme`.
+
+// Yan panel (ts/mods/drawer/ModsDrawer.dom.tsx). Sadece Signal token'ları.
+.ModsDrawer__NavButton {
+  position: relative;
+}
+
+.ModsDrawer__NavBadge,
+.ModsDrawer__Badge {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--axo-color-fill-accent);
+  color: var(--axo-color-label-primary-oncolor);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.ModsDrawer__NavBadge {
+  position: absolute;
+  top: 2px;
+  inset-inline-end: 2px;
+  min-width: 16px;
+  padding: 0 4px;
+  font-size: 10px;
+  line-height: 16px;
+}
+
+.ModsDrawer__Overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgb(0 0 0 / 40%);
+  animation: ModsDrawer--fade 160ms ease-out;
+}
+
+.ModsDrawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 1001;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, 85vw);
+  background: var(--axo-color-surface-secondary);
+  color: var(--axo-color-label-primary);
+  box-shadow: 4px 0 24px rgb(0 0 0 / 25%);
+  animation: ModsDrawer--slide 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &:focus {
+    outline: none;
+  }
+}
+
+@keyframes ModsDrawer--slide {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes ModsDrawer--fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ModsDrawer,
+  .ModsDrawer__Overlay {
+    animation: none;
+  }
+}
+
+.ModsDrawer__Header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 24px 20px 16px;
+  padding-top: calc(24px + var(--title-bar-drag-area-height, 0px));
+  border-bottom: 1px solid var(--axo-color-border-secondary);
+}
+
+.ModsDrawer__HeaderName {
+  margin-top: 12px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.ModsDrawer__HeaderSub,
+.ModsDrawer__RowSub,
+.ModsDrawer__Hint {
+  margin: 0;
+  color: var(--axo-color-label-secondary);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.ModsDrawer__Scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-block: 8px;
+}
+
+.ModsDrawer__List {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsDrawer__Row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 8px 20px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--axo-color-fill-secondary);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--axo-color-border-focused-outer);
+    outline-offset: -2px;
+  }
+}
+
+.ModsDrawer__RowIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  color: var(--axo-color-label-secondary);
+}
+
+.ModsDrawer__RowIcon--accent {
+  height: 36px;
+  border-radius: 50%;
+  background: var(--axo-color-fill-accent);
+  color: var(--axo-color-label-primary-oncolor);
+}
+
+.ModsDrawer__RowLabel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ModsDrawer__Divider {
+  margin: 8px 0;
+  border: none;
+  border-top: 1px solid var(--axo-color-border-secondary);
+}
+
+.ModsDrawer__AddForm,
+.ModsSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ModsDrawer__AddForm {
+  padding: 8px 20px;
+}
+
+.ModsDrawer__AddFormRow {
+  display: flex;
+  gap: 8px;
+}
+
+.ModsDrawer__Input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--axo-color-border-primary);
+  border-radius: 8px;
+  background: var(--axo-color-surface-primary);
+  color: inherit;
+  font: inherit;
+}
+
+.ModsDrawer__Button {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: var(--axo-color-fill-accent);
+  color: var(--axo-color-label-primary-oncolor);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ModsDrawer__Button--secondary {
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-primary);
+}
+
+.ModsDrawer__Error {
+  margin: 0;
+  color: var(--axo-color-label-destructive);
+  font-size: 13px;
+}
+
+.ModsDrawer__SectionBody {
+  padding-block: 8px 16px;
+}
+
+.ModsSection__Label {
+  font-weight: 600;
+}
+
+.ModsDrawer__SrOnly {
+  @include mixins.sr-only;
+}
+
+// Bölüm diyaloğu (AxoDialog) yan panelin örtüsünün (z-index 1000) üstünde
+// olmalı, yoksa kapanış animasyonu sırasında tıklamaları yutar.
+.axo-dialog-host:has(.ModsDrawer__SectionBody) {
+  z-index: 1002;
+}
+
+// 211: profil rengi ve rozeti (core.profile-color / core.profile-badge).
+.ModsDrawer__NavButton[data-mods-profile-color] .NavTabs__ItemContent {
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--mods-profile-color);
+}
+
+.ModsDrawer__Header[data-mods-profile-color] {
+  border-top: 4px solid var(--mods-profile-color);
+}
+
+.ModsDrawer__Row[data-mods-profile-color] {
+  box-shadow: inset 4px 0 0 var(--mods-profile-color);
+}
+
+.ModsDrawer__ProfileBadge {
+  position: absolute;
+  bottom: -2px;
+  inset-inline-start: 50%;
+  padding: 0 4px;
+  border-radius: 6px;
+  background: var(--mods-profile-color, var(--axo-color-fill-accent));
+  color: var(--axo-color-label-primary-oncolor);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 13px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.ModsDrawer__ProfileBadge--inline {
+  position: static;
+  margin-inline-start: 8px;
+  font-size: 11px;
+  line-height: 16px;
+  transform: none;
+}

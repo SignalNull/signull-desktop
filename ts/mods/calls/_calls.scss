@@ -1,0 +1,93 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'calls' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.ModsCalls__Row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModsCalls__Stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+
+  dt {
+    color: var(--axo-color-label-secondary);
+    font-size: 12px;
+  }
+
+  dd {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+  }
+}
+
+.ModsCalls__Table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 4px;
+    text-align: start;
+    border-bottom: 1px solid var(--axo-color-border-primary);
+  }
+
+  th {
+    color: var(--axo-color-label-secondary);
+    font-weight: 500;
+  }
+}
+
+.ModsCalls__Kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--axo-color-border-primary);
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+.ModsCallsGate {
+  position: fixed;
+  inset-block-end: 96px;
+  inset-inline-start: 50%;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 480px;
+  padding: 12px;
+  transform: translateX(-50%);
+  border-radius: 12px;
+  background: var(--axo-color-background-primary);
+  color: var(--axo-color-label-primary);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 30%);
+}
+
+.ModsCallsGate__Text {
+  margin: 0;
+  font-size: 13px;
+}
+
+.ModsCallsGate__Button {
+  flex: none;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-primary);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--axo-color-border-focused-outer);
+  }
+}
+
+.ModsCalls__Stat {
+  min-width: 0;
+}

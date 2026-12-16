@@ -1,0 +1,46 @@
+{
+  "name": "Telegram Blue",
+  "author": "signal-mods",
+  "light": {
+    "background": "#DCEAF4",
+    "surface": "#FFFFFF",
+    "header": "#4D799F",
+    "headerText": "#FFFFFF",
+    "text": "#152639",
+    "secondaryText": "#526779",
+    "accent": "#1673AD",
+    "incomingBubble": "#FFFFFF",
+    "incomingText": "#152639",
+    "incomingMeta": "#526779",
+    "incomingLink": "#1673AD",
+    "outgoingBubble": "#EFFDDE",
+    "outgoingText": "#152639",
+    "outgoingMeta": "#486C40",
+    "outgoingLink": "#14638A",
+    "incomingBorder": "#E4E9EF",
+    "selectedChat": "#3276A5"
+  },
+  "dark": {
+    "background": "#0E1621",
+    "surface": "#17212B",
+    "header": "#17212B",
+    "headerText": "#FFFFFF",
+    "text": "#F2F6FB",
+    "secondaryText": "#A6BDCF",
+    "accent": "#77C2FF",
+    "incomingBubble": "#182533",
+    "incomingText": "#F2F6FB",
+    "incomingMeta": "#A6BDCF",
+    "incomingLink": "#77C2FF",
+    "outgoingBubble": "#2B5278",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#C1D9EF",
+    "outgoingLink": "#B7E3FF",
+    "selectedChat": "#2B5278"
+  },
+  "radius": {
+    "bubble": 14,
+    "tail": 4
+  },
+  "density": "comfortable"
+}

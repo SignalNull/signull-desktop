@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+.ModsDrawer {
+  width: min(358px, 92vw);
+  padding: 0;
+  .ModsDrawer__Header {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+    gap: 2px 14px;
+    align-items: center;
+    padding: calc(18px + var(--title-bar-drag-area-height, 0px)) 18px 18px;
+    > :nth-child(2) {
+      grid-row: 1 / 3;
+      grid-column: 1;
+    }
+  }
+  .ModsDrawer__HeaderName,
+  .ModsDrawer__HeaderSub {
+    grid-column: 2;
+    align-self: end;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    margin: 0;
+  }
+  .ModsDrawer__HeaderName:last-child {
+    grid-row: span 2;
+  }
+  .ModsDrawer__HeaderSub {
+    align-self: start;
+    color: inherit;
+  }
+  .ModsDrawer__Close {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    padding: 7px;
+    border-radius: 50%;
+    color: inherit;
+    cursor: pointer;
+    &:hover {
+      background: color-mix(in srgb, currentColor 12%, transparent);
+    }
+  }
+  .ModsDrawer__Search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 14px 16px 4px;
+    padding: 0 12px;
+    border-radius: 12px;
+    background: var(--axo-color-surface-quaternary);
+    color: var(--axo-color-label-secondary);
+    input {
+      min-width: 0;
+      flex: 1;
+      height: 38px;
+      background: transparent;
+      color: var(--axo-color-label-primary);
+      font-size: 14px;
+      outline: none;
+    }
+    &:focus-within {
+      outline: 2px solid var(--axo-color-border-focused-outer);
+    }
+  }
+  .ModsDrawer__Scroll {
+    padding: 10px 14px 24px;
+    scrollbar-width: thin;
+  }
+  .ModsDrawer__Category,
+  .ModsDrawer__Empty {
+    padding: 18px 10px 8px;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--axo-color-label-secondary);
+  }
+  .ModsDrawer__List {
+    background: var(--axo-color-surface-card);
+    color: var(--axo-color-label-primary);
+    border: 1px solid var(--axo-color-border-secondary);
+    border-radius: 16px;
+    padding: 4px;
+  }
+  .ModsDrawer__Row {
+    gap: 12px;
+    min-height: 46px;
+    padding: 7px 10px;
+    border-radius: 12px;
+    &[aria-current='true'] {
+      background: var(--axo-color-fill-accent-tint);
+    }
+    &:hover {
+      background: var(--axo-color-fill-primary);
+    }
+    > :last-child:not(.ModsDrawer__RowLabel, .ModsDrawer__Badge) {
+      color: var(--axo-color-label-secondary);
+    }
+  }
+  .ModsDrawer__RowIcon:not(.ModsDrawer__RowIcon--accent) {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    color: var(--axo-color-label-accent);
+    background: var(--axo-color-fill-accent-tint);
+    border-radius: 10px;
+  }
+}
+.ModsDrawer__SectionBody {
+  font-size: 14px;
+  line-height: 1.5;
+  .ModsSection {
+    gap: 12px;
+  }
+  .ModsSection__Label {
+    font-size: 14px;
+    color: var(--axo-color-label-primary);
+    margin-top: 6px;
+  }
+  .ModsDrawer__Hint,
+  .ModsDrawer__Error {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+  }
+  .ModsDrawer__AddFormRow {
+    flex-wrap: wrap;
+  }
+  .ModsDrawer__Input {
+    min-height: 38px;
+    border-radius: 10px;
+    background: var(--axo-color-surface-secondary);
+    color: var(--axo-color-label-primary);
+  }
+  .ModsDrawer__Button {
+    border-radius: 20px;
+    font-weight: 600;
+    min-height: 36px;
+  }
+  .ModsDrawer__Button:hover:not(:disabled) {
+    filter: brightness(0.94);
+  }
+  .ModsDrawer__Button:disabled {
+    cursor: default;
+    opacity: 0.55;
+  }
+  :is(.ModsDrawer__Button, .ModsDrawer__Input, .ModsThemeCard):focus-visible {
+    outline: 2px solid var(--axo-color-border-focused-outer);
+    outline-offset: 3px;
+  }
+  :is(.ModsAppearance__Row, [class$='__ToggleRow']) {
+    padding-block: 8px;
+    border-bottom: 1px solid var(--axo-color-border-secondary);
+  }
+}
+.ModsThemeCard {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px;
+  text-align: start;
+  border-radius: 14px;
+  cursor: pointer;
+  background: var(--axo-color-surface-card);
+  color: var(--axo-color-label-primary);
+  box-shadow: inset 0 0 0 1px var(--axo-color-border-secondary);
+  &:hover {
+    box-shadow: inset 0 0 0 1px var(--axo-color-border-selected);
+  }
+  &[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 2px var(--axo-color-border-selected);
+    background: var(--axo-color-fill-accent-tint);
+  }
+}
+.ModsThemeCard__Label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 5px 4px;
+  font-size: 14px;
+  font-weight: 600;
+  > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

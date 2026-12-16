@@ -1,0 +1,123 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'messages' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.ModsMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ModsMessages__Toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ModsMessages__ToggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 600;
+}
+
+.ModsMessages__Hint {
+  color: var(--axo-color-label-secondary);
+  font-size: 13px;
+}
+
+.ModsMessages__Range {
+  width: 100%;
+  accent-color: var(--axo-color-fill-primary);
+}
+
+// 33: telefon / e-posta + kopyala
+.ModsContact {
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+
+.ModsContact__Copy {
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 2px;
+  padding: 1px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  vertical-align: middle;
+  cursor: pointer;
+  opacity: 0.7;
+  user-select: none;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+    background: color-mix(in srgb, currentColor 15%, transparent);
+  }
+}
+
+// 34: kod renklendirme. Balonun metin rengine göre karışım: gelen ve giden
+// balonda, açık ve koyu temada okunur kalır.
+.ModsCode__plain {
+  color: inherit;
+}
+
+.ModsCode__keyword {
+  color: color-mix(in srgb, currentColor 35%, #c2185b);
+  font-weight: 600;
+}
+
+.ModsCode__literal,
+.ModsCode__number {
+  color: color-mix(in srgb, currentColor 35%, #1565c0);
+}
+
+.ModsCode__string {
+  color: color-mix(in srgb, currentColor 35%, #2e7d32);
+}
+
+.ModsCode__variable {
+  color: color-mix(in srgb, currentColor 35%, #ef6c00);
+}
+
+.ModsCode__comment,
+.ModsCode__fence {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+// 61, 62: composer durumu
+.ModsComposerStatus {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding-inline: 12px;
+  font-size: 12px;
+  color: var(--axo-color-label-secondary);
+
+  &:empty {
+    display: none;
+  }
+}
+
+.ModsComposerStatus__Count {
+  font-variant-numeric: tabular-nums;
+}
+
+.ModsComposerStatus__Caps {
+  color: var(--axo-color-label-destructive);
+  font-weight: 600;
+}
+
+// 246
+.ModsConfetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+}

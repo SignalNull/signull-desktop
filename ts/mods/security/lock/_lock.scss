@@ -1,0 +1,122 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// "Kilit" bölümü (2. tur): desen ızgarası, sohbet kilidi örtüsü, uyarı bandı.
+
+.ModsPattern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ModsPattern__Grid {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  gap: 16px;
+  touch-action: none;
+  user-select: none;
+}
+
+.ModsPattern__Dot {
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--axo-color-border-primary, #888);
+  border-radius: 50%;
+  background: var(--axo-color-surface-secondary, transparent);
+  color: var(--axo-color-label-primary, #000);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: var(--axo-color-fill-primary, #2c6bed);
+    background: var(--axo-color-fill-primary, #2c6bed);
+    color: var(--axo-color-label-primary-oncolor, #fff);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--axo-color-border-focused, #2c6bed);
+    outline-offset: 2px;
+  }
+}
+
+.ModsPattern__Status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--axo-color-label-secondary, #555);
+}
+
+.ModsLockScreen__Info {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+  color: var(--axo-color-label-secondary, #555);
+}
+
+.ModsLockScreen__Pattern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.ModsStrength {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ModsStrength__Meter {
+  flex: 1;
+}
+
+// Kilitli sohbet: Inbox__conversation-stack (position: relative) içinde,
+// sohbet ve detay panellerinin üstünde, opak.
+.ModsChatLock {
+  position: absolute;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--axo-color-surface-primary, #fff);
+  color: var(--axo-color-label-primary, #000);
+}
+
+.ModsChatLock__Form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(320px, 100%);
+}
+
+.ModsChatLock__Title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.ModsLockWarning {
+  position: fixed;
+  inset-block-start: 12px;
+  inset-inline: 0;
+  z-index: 2147483646;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100% - 24px);
+  margin-inline: auto;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--axo-color-surface-secondary, #fff);
+  color: var(--axo-color-label-primary, #000);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 20%);
+}
+
+.ModsLockWarning__Text {
+  margin: 0;
+  font-size: 14px;
+}

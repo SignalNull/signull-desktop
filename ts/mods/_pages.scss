@@ -1,0 +1,320 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+.ModsCountryFlag {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-end: 7px;
+  font:
+    19px/1 'Signal Emoji Small',
+    sans-serif;
+}
+.ModsPage {
+  position: fixed;
+  inset: 0;
+  z-index: 98;
+  display: flex;
+  background: var(--axo-color-surface-primary);
+  color: var(--axo-color-label-primary);
+  font-size: 14px;
+  line-height: 1.5;
+  outline: none;
+  --page-accent: var(--axo-color-label-accent);
+  --page-muted: var(--axo-color-label-secondary);
+  --page-line: var(--axo-color-border-secondary);
+  --page-panel: var(--axo-color-surface-secondary);
+  :focus-visible {
+    outline: 2px solid var(--axo-color-border-focused-outer);
+    outline-offset: 2px;
+  }
+  .ModsDrawer__SectionBody {
+    width: min(100%, 780px);
+    margin-inline: auto;
+    padding: 24px clamp(18px, 4vw, 44px) 64px;
+    box-sizing: border-box;
+  }
+  .ModsSection {
+    gap: 16px;
+  }
+  .ModsSection:not(.ModsAppearance),
+  .ModsAppearance__Group,
+  .ModsSetup__Option {
+    min-width: 0;
+    padding: 20px;
+    background: var(--page-panel);
+    color: var(--axo-color-label-primary);
+    border: 1px solid var(--page-line);
+    border-radius: 18px;
+  }
+  .ModsAppearance__Group {
+    gap: 10px;
+    legend {
+      float: none;
+      display: contents;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .ModsAppearance__Row:last-child {
+      border-bottom: none;
+    }
+  }
+  .ModsDrawer__Input {
+    background: var(--axo-color-surface-tertiary);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .ModsSection__Label {
+    font-weight: 600;
+    font-size: 15px;
+  }
+  input[type='range'] {
+    accent-color: var(--page-accent);
+  }
+}
+.ModsPage__Rail,
+.ModsPage__Main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.ModsPage__Rail {
+  flex: 0 0 clamp(230px, 25vw, 300px);
+  border-inline-end: 1px solid var(--page-line);
+  background: var(--page-panel);
+  color: var(--axo-color-label-primary);
+}
+.ModsPage__Main {
+  flex: 1;
+  min-width: 0;
+}
+.ModsPage__Links,
+.ModsPage__Scroll {
+  overflow: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.ModsPage__Links {
+  padding: 0 12px 28px;
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--page-muted);
+    padding: 20px 12px 8px;
+  }
+  button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 43px;
+    padding: 9px 12px;
+    border-radius: 12px;
+    text-align: start;
+    cursor: pointer;
+    color: inherit;
+  }
+  button:hover {
+    background: var(--axo-color-fill-secondary);
+  }
+  [aria-current='page'] {
+    background: var(--axo-color-fill-accent-tint);
+    font-weight: 600;
+  }
+  [aria-current='page'] > :first-child {
+    color: var(--page-accent);
+  }
+}
+.ModsPage__Back,
+.ModsPage__Top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 66px;
+  padding: var(--title-bar-drag-area-height, 0px) 22px 0;
+  border-bottom: 1px solid var(--page-line);
+  font-weight: 600;
+  color: inherit;
+}
+.ModsPage__Top h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+.ModsPage__Back {
+  cursor: pointer;
+}
+.ModsPage__Exit,
+.ModsPage__CompactBack {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  background: var(--axo-color-fill-secondary);
+  color: inherit;
+}
+.ModsPage__Exit {
+  margin-inline-start: auto;
+}
+.ModsPage__CompactBack {
+  display: none;
+}
+// Canlı önizleme (drawer/SettingsPreview.dom.tsx) ve geri alma çubuğu.
+.ModsPage__Body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ModsPreview {
+  flex: none;
+  order: -1;
+  margin: 12px clamp(18px, 4vw, 44px) 0;
+  border: 1px solid var(--page-line);
+  border-radius: 18px;
+  background: var(--page-panel);
+  overflow: hidden;
+  > summary {
+    padding: 10px 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+}
+.ModsPreview__Frame {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 8px 8px;
+  pointer-events: none;
+  user-select: none;
+}
+.ModsPreview__Row.module-conversation-list__item--contact-or-conversation {
+  margin: 0;
+}
+.ModsPreview__Pane.ConversationView__pane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--axo-color-surface-primary);
+}
+.ModsPreview__Timeline {
+  padding-block: 8px;
+  .module-message {
+    padding-inline: 12px;
+  }
+}
+.ModsPreview__Composer.CompositionArea {
+  min-height: 0;
+  padding: 8px 12px;
+  border-top: 1px solid var(--page-line);
+}
+.ModsPreview__Input {
+  padding: 7px 14px;
+  border-radius: 18px;
+  background: var(--axo-color-fill-secondary);
+  color: var(--axo-color-label-secondary);
+}
+@media (min-width: 1100px) {
+  .ModsPage__Body {
+    flex-direction: row;
+  }
+  .ModsPreview {
+    order: 0;
+    align-self: flex-start;
+    width: 320px;
+    margin: 24px 24px 0 0;
+  }
+}
+.ModsPage__RestartNote {
+  margin: 0 0 12px;
+}
+.ModsPage__UndoBar {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px 22px;
+  border-top: 1px solid var(--page-line);
+  background: var(--page-panel);
+}
+.ModsPage__UndoText {
+  flex: 1;
+  min-width: 0;
+  color: var(--page-muted);
+  overflow-wrap: anywhere;
+}
+.ModsSetup {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ModsSetup p {
+  color: var(--page-muted);
+  margin: 0;
+}
+.ModsSetup__Option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  text-align: start;
+  cursor: pointer;
+  > span:nth-child(2) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--page-muted);
+  }
+  strong {
+    font-size: 16px;
+    color: var(--axo-color-label-primary);
+  }
+  &:hover:not(:disabled) {
+    border-color: var(--page-accent);
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: wait;
+  }
+}
+.ModsSetup__Icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--axo-color-fill-accent-tint);
+  color: var(--page-accent);
+  border-radius: 14px;
+  width: 46px;
+  height: 46px;
+}
+@media (max-width: 720px) {
+  .ModsPage__Rail,
+  .ModsPage__Exit {
+    display: none;
+  }
+  .ModsPage__CompactBack {
+    display: flex;
+  }
+  .ModsPage .ModsAppearance__Row {
+    flex-wrap: wrap;
+  }
+}
+
+.ModsSetupBack {
+  position: fixed;
+  bottom: 18px;
+  inset-inline-start: 18px;
+  z-index: 99;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--axo-color-fill-secondary);
+  color: inherit;
+  cursor: pointer;
+}

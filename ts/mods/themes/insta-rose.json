@@ -1,0 +1,43 @@
+{
+  "name": "Insta Rose",
+  "author": "signal-mods",
+  "light": {
+    "background": "#FFF8FB",
+    "surface": "#FFFFFF",
+    "header": "#FFFFFF",
+    "headerText": "#291B24",
+    "text": "#291B24",
+    "secondaryText": "#715766",
+    "accent": "#B31560",
+    "incomingBubble": "#F4E9EF",
+    "incomingText": "#291B24",
+    "incomingMeta": "#715766",
+    "incomingLink": "#B31560",
+    "outgoingBubble": "#B31560",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#FFDCEB",
+    "outgoingLink": "#FFFFFF"
+  },
+  "dark": {
+    "background": "#110E12",
+    "surface": "#1C171D",
+    "header": "#1C171D",
+    "headerText": "#FFF8FC",
+    "text": "#FFF8FC",
+    "secondaryText": "#CCB7C3",
+    "accent": "#FF84B8",
+    "incomingBubble": "#302832",
+    "incomingText": "#FFF8FC",
+    "incomingMeta": "#CCB7C3",
+    "incomingLink": "#FF84B8",
+    "outgoingBubble": "#9E1554",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#FFDCEB",
+    "outgoingLink": "#FFFFFF"
+  },
+  "radius": {
+    "bubble": 22,
+    "tail": 16
+  },
+  "density": "normal"
+}

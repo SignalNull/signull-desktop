@@ -1,0 +1,177 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'search' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.ModsSearch__SwitchRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModsSearch__Form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ModsSearch__Mono {
+  font-family: monospace;
+}
+
+.ModsSearch__Inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ModsSearch__Grid {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.ModsSearch__Saved {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--axo-color-fill-secondary);
+  }
+}
+
+.ModsSearch__Chip,
+.ModsSearch__ChipRemove,
+.ModsSearch__ContextToggle,
+.ModsFindBar__Button {
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ModsSearch__Chip {
+  padding-block: 4px;
+  padding-inline: 12px 4px;
+}
+
+.ModsSearch__ChipRemove {
+  padding-block: 4px;
+  padding-inline: 4px 10px;
+  color: var(--axo-color-label-secondary);
+}
+
+.ModsSearch__Results {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsSearch__Result {
+  display: flex;
+  flex-direction: column;
+  border-radius: 8px;
+  background: var(--axo-color-fill-secondary);
+}
+
+.ModsSearch__ResultMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--axo-color-fill-secondary-pressed);
+  }
+}
+
+.ModsSearch__ResultMeta {
+  color: var(--axo-color-label-secondary);
+  font-size: 12px;
+}
+
+.ModsSearch__ResultBody {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ModsSearch__ContextToggle {
+  align-self: flex-start;
+  padding: 0 10px 6px;
+  color: var(--axo-color-label-secondary);
+  font-size: 12px;
+}
+
+.ModsSearch__Context {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0 10px 8px;
+  list-style: none;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.ModsSearch__ContextLine {
+  color: var(--axo-color-label-secondary);
+}
+
+.ModsSearch__ContextLine--hit {
+  color: var(--axo-color-label-primary);
+}
+
+.ModsFindBar {
+  position: fixed;
+  z-index: 50;
+  inset-block-start: 64px;
+  inset-inline-end: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 340px;
+  padding: 6px 8px;
+  border-radius: 10px;
+  background: var(--axo-color-surface-primary);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 20%);
+}
+
+.ModsFindBar__Status {
+  min-width: 48px;
+  color: var(--axo-color-label-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ModsFindBar__Button {
+  padding: 4px 6px;
+  border-radius: 6px;
+
+  &:hover {
+    background: var(--axo-color-fill-secondary);
+  }
+}
+
+::highlight(mods-find) {
+  background-color: var(--axo-color-fill-warning-bright);
+  color: inherit;
+}

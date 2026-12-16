@@ -1,0 +1,193 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'chatlist' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+$autohide-strip: 12px;
+$folders-width: 88px;
+
+// 7: otomatik gizlenen kenar çubuğu. Sohbet listesi akıştan çıkar, sadece
+// solda ince bir şerit görünür; fare gelince (veya odak içerdeyken) sohbetin
+// üstüne açılır. Genişlik kullanıcının seçtiği genişlik olarak kalır.
+.mods-chatlist-autohide .NavSidebar:has(.module-left-pane) {
+  position: absolute;
+  inset-block: 0;
+  z-index: 10;
+  clip-path: inset(0 calc(100% - #{$autohide-strip}) 0 0);
+  transition: clip-path 160ms ease;
+  box-shadow: 0 0 16px rgb(0 0 0 / 0.2);
+
+  + * {
+    margin-inline-start: $autohide-strip;
+  }
+
+  &:hover,
+  &:focus-within {
+    clip-path: inset(0 -24px 0 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+// 8: dikey klasör çubuğu. Signal'in kendi klasör bileşeni (bağlam menüleri ve
+// okunmamış rozetleriyle) yeniden yerleştirilir, yeniden yazılmaz.
+.ModsChatlistFolders {
+  display: contents;
+}
+
+.NavSidebar:not(.NavSidebar--narrow) {
+  .module-left-pane:has(> .ModsChatlistFolders--vertical > *) {
+    position: relative;
+    padding-inline-start: $folders-width;
+  }
+
+  .ModsChatlistFolders--vertical {
+    display: block;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: $folders-width;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    border-inline-end: 1px solid var(--axo-color-border-primary);
+
+    > div {
+      overflow: visible;
+      padding: 8px 4px;
+    }
+
+    [role='group'] {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    // Klasör düğmesi: ad üstte, okunmamış rozeti altta, ad sığmazsa kısalır.
+    button {
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+      padding: 8px 4px;
+      font-size: 12px;
+
+      > span {
+        max-width: 100% !important;
+        margin-inline-start: 0;
+      }
+    }
+  }
+}
+
+// 13/42/44/37: liste üstü araç çubuğu.
+.ModsChatlistToolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+}
+
+.ModsChatlistToolbar__Tags {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ModsChatlistToolbar__Chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border: 1px solid var(--axo-color-border-primary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--axo-color-label-primary);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &[aria-pressed='true'] {
+    border-color: transparent;
+    background: var(--axo-color-fill-secondary);
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--axo-color-border-focused-outer);
+    outline-offset: 1px;
+  }
+}
+
+.ModsChatlistToolbar__Dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+// Yan panel bölümü
+.ModsChatlistSection__Row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModsChatlistSection__RowText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ModsChatlistSection__Tags {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsChatlistSection__Tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ModsChatlistSection__TagName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ModsChatlistSection__Color {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+.ModsChatlistSection__Assign {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.ModsChatlistSection__Check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

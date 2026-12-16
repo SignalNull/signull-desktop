@@ -1,0 +1,88 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'organize' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.OrganizeSection {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.OrganizeSection__Group,
+.OrganizeSection__Box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.OrganizeSection__Row,
+.OrganizeSection__Item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.OrganizeSection__Colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.OrganizeSection__Color {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--axo-color-label-primary);
+}
+
+.OrganizeSection__List {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.OrganizeSection__ItemMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding-block: 6px;
+  border: none;
+  background: none;
+  color: var(--axo-color-label-primary);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+button.OrganizeSection__ItemMain {
+  cursor: pointer;
+}
+
+.OrganizeSection__ItemTitle {
+  font-weight: 600;
+}
+
+.OrganizeBulkBar {
+  position: fixed;
+  inset-block-end: 16px;
+  inset-inline-start: 50%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--axo-color-surface-secondary);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 25%);
+  color: var(--axo-color-label-primary);
+  transform: translateX(-50%);
+}
+
+.OrganizeBulkBar__Count {
+  font-weight: 600;
+  margin-inline-end: 4px;
+}

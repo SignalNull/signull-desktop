@@ -1,0 +1,454 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// "Navigasyon ve düzen" (layout/). Belirteçler <html data-layout="..."> içinde
+// (layout/apply.dom.ts); gizleme, duvar kâğıdı deseni ve yükleme ekranı CSS'i
+// çalışma anında üretilir (layout/model.std.ts).
+
+.ModsPage .LayoutSearch {
+  flex: 0 0 40px;
+  height: 40px;
+  margin: 12px;
+  width: calc(100% - 24px) !important;
+}
+.LayoutJump,
+.LayoutRail,
+.LayoutBack {
+  display: none;
+}
+.LayoutLive {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 720px) {
+  .LayoutJump {
+    display: block;
+    flex: 1;
+    min-width: 0;
+    background: var(--page-panel);
+    color: inherit;
+    border: 0;
+    padding: 10px;
+  }
+  .ModsPage__Top:has(.LayoutJump) h2 {
+    display: none;
+  }
+}
+
+// --- Düzenleyici ---------------------------------------------------------------
+.LayoutEditor {
+  display: grid;
+  gap: 16px;
+  section,
+  .LayoutSave {
+    display: grid;
+    gap: 12px;
+    padding: 18px;
+    background: var(--page-panel);
+    color: inherit;
+    border: 1px solid var(--page-line);
+    border-radius: 16px;
+  }
+  p {
+    margin: 0;
+    color: var(--axo-color-label-secondary);
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  fieldset {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--page-line);
+    border-radius: 12px;
+  }
+  input[type='range'],
+  select,
+  input:not([type]) {
+    flex: 1;
+    min-width: 120px;
+  }
+  button {
+    border: 0;
+    border-radius: 10px;
+    background: var(--axo-color-fill-secondary);
+    color: inherit;
+    padding: 8px 12px;
+    cursor: pointer;
+    &:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--axo-color-border-focused-outer);
+    }
+  }
+  .LayoutSave {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding: 10px;
+    button:first-child {
+      background: var(--axo-color-fill-accent);
+      color: var(--axo-color-label-primary-oncolor);
+    }
+  }
+}
+.LayoutList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.LayoutRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  cursor: grab;
+  border-bottom: 1px solid var(--page-line);
+  padding-bottom: 8px;
+  button:first-of-type {
+    margin-inline-start: auto;
+  }
+}
+.LayoutBench {
+  border-collapse: collapse;
+  th,
+  td {
+    padding: 4px 8px;
+    text-align: start;
+    border-bottom: 1px solid var(--page-line);
+  }
+}
+.LayoutTarget {
+  outline: 2px solid var(--axo-color-label-accent);
+  outline-offset: -3px;
+}
+.LayoutSample {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 130px;
+  border-radius: 12px;
+  padding: 14px;
+  background-color: var(--axo-color-surface-primary);
+  color: inherit;
+  div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  span {
+    padding: 10px 16px;
+    background: var(--page-panel);
+    border-radius: 14px;
+    margin: auto;
+  }
+  &[data-side='Alt'] div {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+}
+
+// --- 1. Navigasyon ---------------------------------------------------------------
+html[data-layout] {
+  // Signal'in adlandırılmış grid satırları DOM sırasını yok sayar; flex sırayı izler.
+  .NavTabs__TabList {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  .NavTabs__Item--Settings:last-child {
+    margin-top: auto;
+  }
+  .NavTabs__TabList .NavTabs__Item {
+    user-select: none;
+    touch-action: none;
+    -webkit-user-drag: none;
+  }
+}
+html[data-layout~='width'] {
+  .ConversationView__timeline--container,
+  .ConversationView__composition-area {
+    max-width: max(min(100%, 440px), var(--layout-width));
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+html[data-layout~='bubbles'] body .module-message__container {
+  opacity: var(--layout-opacity);
+  outline: var(--layout-border) solid var(--axo-color-border-primary);
+  box-shadow: 0 0 var(--layout-shadow) #0004;
+}
+html[data-layout~='Sağ'] .NavTabs {
+  order: 2;
+  border-inline: 1px solid var(--axo-color-border-primary) 0;
+}
+html[data-layout~='labels'] .NavTabs {
+  width: 98px;
+  .NavTabs__Item:not(.NavTabs__Toggle) {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 3px;
+  }
+  .NavTabs__ItemLabel {
+    position: static;
+    clip: auto;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    font-size: 14px;
+  }
+}
+@mixin bottom {
+  .ToastManager--megaphones {
+    margin-bottom: 88px;
+  }
+  .NavTabs__Container {
+    flex-direction: column;
+  }
+  .NavTabs:not(.NavTabs--collapsed) {
+    position: relative;
+    z-index: 2;
+    order: 3;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    padding: 4px 8px;
+    border-top: 1px solid var(--axo-color-border-primary);
+    border-inline-end: 0;
+    overflow-x: auto;
+  }
+  .NavTabs__TabList {
+    flex-direction: row;
+    overflow: visible;
+  }
+  .NavTabs__Item {
+    width: auto;
+    min-width: 44px;
+    flex: 1;
+  }
+  .NavTabs__Item--Settings:last-child {
+    margin-top: 0;
+  }
+  .NavTabs__Toggle,
+  .ModsDrawer__NavButton {
+    flex: 0 0 48px;
+  }
+  .NavTabs__TabPanel {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .LayoutRail {
+    display: none;
+  }
+}
+html[data-layout~='Alt'] {
+  @include bottom;
+}
+
+// --- 6. Dar pencere: tek sütun, liste ↔ sohbet ---------------------------------
+@mixin narrow {
+  .LayoutRail {
+    display: none !important;
+  }
+  &:not([data-layout-chat]) {
+    @include bottom;
+    .NavTabs__TabPanel:has(.Inbox__conversation-stack) {
+      .Inbox__conversation-stack {
+        display: none;
+      }
+      #LeftPane {
+        flex: 1;
+        min-width: 0;
+      }
+      .NavSidebar {
+        width: 100% !important;
+        max-width: none !important;
+      }
+    }
+  }
+  &[data-layout-chat] {
+    .NavTabs,
+    .NavTabs__TabPanel:has(.Inbox__conversation-stack) #LeftPane {
+      display: none;
+    }
+    .module-ConversationHeader {
+      padding-inline-start: 52px;
+    }
+    .LayoutBack {
+      display: block;
+      position: fixed;
+      z-index: 3;
+      top: calc(var(--title-bar-drag-area-height, 0px) + 14px);
+      inset-inline-start: 10px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--axo-color-label-primary);
+      cursor: pointer;
+      &::before {
+        content: '';
+        display: block;
+        width: 20px;
+        height: 20px;
+        margin: auto;
+        background-color: currentColor;
+        mask: url('../images/icons/v3/chevron/chevron-left.svg') center / 20px
+          no-repeat;
+      }
+      &:hover {
+        background: var(--axo-color-fill-primary);
+      }
+      &:focus-visible {
+        outline: 2px solid var(--axo-color-border-focused-outer);
+      }
+    }
+  }
+}
+html[data-layout~='narrow-on'] {
+  @include narrow;
+}
+@media (max-width: 760px) {
+  html[data-layout~='narrow-auto'] {
+    @include narrow;
+  }
+}
+
+@media (min-width: 1500px) {
+  .LayoutRail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 24px 12px;
+    width: 238px;
+    overflow-y: auto;
+    background: var(--axo-color-surface-secondary);
+    color: var(--axo-color-label-primary);
+    strong,
+    button {
+      padding: 10px 14px;
+      text-align: start;
+    }
+    button {
+      color: inherit;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      border-radius: 12px;
+      &:hover {
+        background: var(--axo-color-fill-primary);
+      }
+    }
+  }
+}
+
+// --- 8. Simge stili ----------------------------------------------------------
+html[data-layout~='Minimal'] .NavTabs__ItemIcon {
+  transform: scale(0.82);
+}
+html[data-layout~='Yuvarlak'] .NavTabs__ItemButton {
+  border-radius: 30px;
+  background: var(--axo-color-fill-secondary);
+}
+@each $name,
+  $path in (Chats: chat, Calls: phone, Settings: settings, Stories: stories)
+{
+  html[data-layout~='Dolu'] .NavTabs .NavTabs__ItemIcon--#{$name} {
+    mask-image: url('../images/icons/v3/#{$path}/#{$path}-fill.svg') !important;
+  }
+  html[data-layout~='Çizgisel'] .NavTabs .NavTabs__ItemIcon--#{$name} {
+    mask-image: url('../images/icons/v3/#{$path}/#{$path}.svg') !important;
+  }
+}
+
+// --- 9. Desenli duvar kâğıdı (maske: yerel SVG, renk: tema vurgusu) ----------
+html[data-layout~='wall'] .ConversationView__timeline--container {
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--axo-color-fill-accent);
+    opacity: var(--layout-wall-opacity);
+    mask-image: var(--layout-wall);
+    mask-size: var(--layout-wall-size);
+    mask-repeat: repeat;
+  }
+}
+.LayoutSample:not([data-wall='Kapalı']) {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--axo-color-fill-accent) 25%, transparent) 1.4px,
+    transparent 1.6px
+  );
+  background-size: 18px 18px;
+}
+
+@keyframes layoutPan {
+  to {
+    mask-position: var(--layout-wall-size) var(--layout-wall-size);
+  }
+}
+@keyframes layoutOpen {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes layoutSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes layoutPulse {
+  50% {
+    transform: scale(0.86);
+    opacity: 0.6;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-layout~='wall-motion']
+    .ConversationView__timeline--container::before {
+    animation: layoutPan 30s linear infinite;
+  }
+  html[data-layout~='motion']
+    :is(.ModsPage__Scroll, .NavTabs__TabPanel, .ConversationView__pane) {
+    animation: layoutOpen 0.18s ease-out;
+  }
+}
+
+// --- 11/12. Tasarruf: animasyon, geçiş ve bulanıklık kapanır -----------------
+// Süre 1 ms (0 değil): animationend bekleyen Signal kodu yine tetiklenir.
+html[data-layout~='low'] {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    backdrop-filter: none !important;
+  }
+}

@@ -1,0 +1,565 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+html[data-studio-present] {
+  [data-studio-alias] {
+    font-size: 0 !important;
+    > * {
+      display: none !important;
+    }
+    &::after {
+      content: attr(data-studio-alias);
+      font-size: 15px;
+      color: inherit;
+    }
+  }
+  .module-conversation-list__item--contact-or-conversation__content__message,
+  .module-ConversationHeader__header__avatar,
+  .module-ConversationHeader__header__info__title,
+  .module-ConversationHeader__header__info__subtitle,
+  .module-conversation-list__item--contact-or-conversation__avatar-container {
+    visibility: hidden !important;
+  }
+  // Açık sohbet: mesaj metni üstüne gelince veya tıklayınca (odak) açılır.
+  .ConversationView__timeline {
+    .module-message__container,
+    .module-message__author,
+    .module-message__author-avatar-container,
+    .SystemMessage,
+    [data-testid='conversation-hero'] {
+      filter: blur(10px);
+    }
+    .module-message:is(:hover, :focus-within) {
+      .module-message__container,
+      .module-message__author,
+      .module-message__author-avatar-container {
+        filter: none;
+      }
+    }
+  }
+  // Arama sonuçları: sol paneldeki kişi ve mesaj eşleşmeleri sohbet satırıdır,
+  // yukarıdaki kurallarla maskelenir. Mod araması ayrıca bulanıklaşır.
+  .ModsSearch__Result {
+    filter: blur(10px);
+  }
+}
+html[data-studio-corners] body .ConversationView__timeline {
+  .module-message--collapsed-below .module-message__container {
+    border-radius: var(--studio-first) !important;
+  }
+  .module-message--collapsed-above .module-message__container {
+    border-radius: var(--studio-last) !important;
+  }
+  .module-message--collapsed-above.module-message--collapsed-below
+    .module-message__container {
+    border-radius: var(--studio-middle) !important;
+  }
+}
+@keyframes studioRead {
+  from {
+    opacity: 0.35;
+    filter: grayscale(1);
+  }
+  to {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes studioRing {
+  from {
+    outline-offset: 7px;
+    outline-color: transparent;
+  }
+  to {
+    outline-offset: 2px;
+    outline-color: var(--axo-color-label-accent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-studio='Akıcı'], [data-studio='Sade']):not([data-mods-no-anim])
+    .module-message__metadata__status-icon--read {
+    animation: studioRead var(--studio-speed) ease-out;
+  }
+  html[data-studio='Akıcı']:not([data-studio-rest], [data-mods-no-anim]) {
+    .ModsDrawer__NavButton .NavTabs__ItemContent {
+      outline: 2px solid var(--axo-color-label-accent);
+      outline-offset: 2px;
+      border-radius: 50%;
+      animation: studioRing var(--studio-speed) ease-out;
+    }
+    // 107. Arama kutusu odakta genişler; boşken odak gidince daralır, içerik
+    // (veya sohbet içi arama) varken geniş kalır. Kenar boşluğuyla daralır,
+    // genişlik vermez: dar pencerede taşmaz.
+    .LeftPaneSearchInput.module-SearchInput__container,
+    .ModsDrawer__Search {
+      min-inline-size: 0;
+      transition: margin-inline-end var(--studio-speed) var(--studio-curve);
+    }
+    .LeftPaneSearchInput.module-SearchInput__container:not(
+        :focus-within,
+        :has(input:not(:placeholder-shown)),
+        :has(.LeftPaneSearchInput__in-conversation-pill)
+      ) {
+      margin-inline-end: 18%;
+    }
+    .ModsDrawer__Search:not(
+      :focus-within,
+      :has(input:not(:placeholder-shown))
+    ) {
+      margin-inline-end: calc(16px + 18%);
+    }
+    // 120. Yan panel ve bölüm açılışı JS'te (kesilebilir), CSS kapalı.
+    .ModsDrawer {
+      animation: none;
+    }
+    // 103. Sürüklemede komşular yer açar.
+    [data-studio-shift] {
+      transition: translate var(--studio-speed) var(--studio-curve);
+    }
+    .ConversationView__timeline {
+      background-position-y: var(--studio-y, 0);
+    }
+  }
+}
+html[data-studio-theme='buzlu-cam'] .NavTabs {
+  backdrop-filter: blur(16px);
+  background: color-mix(
+    in srgb,
+    var(--axo-color-surface-secondary) 85%,
+    transparent
+  );
+}
+html[data-studio-theme='kagit'] .ConversationView__timeline {
+  background-image: repeating-linear-gradient(
+    transparent 0 27px,
+    #90806022 27px 28px
+  );
+}
+html[data-studio-theme='gri-ton'] .NavTabs__Item[aria-selected='true'] {
+  border-inline-start: 3px solid currentColor;
+}
+html[data-studio-theme='gece-treni'] .NavTabs__ItemUnreadBadge {
+  background: #ffdb68;
+  color: #121d29;
+}
+html[data-studio-theme='murekkep']
+  .module-conversation-list__item--contact-or-conversation {
+  border-bottom: 1px solid var(--axo-color-border-primary);
+}
+
+.StudioBack {
+  cursor: pointer;
+  background: var(--axo-color-fill-secondary);
+  color: inherit;
+  border: 0;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+.StudioDigit {
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+}
+@keyframes studioCount {
+  from {
+    transform: translateY(55%);
+    opacity: 0.2;
+  }
+}
+@keyframes studioVoice {
+  from {
+    filter: brightness(1.65);
+    transform: scaleY(1.13);
+  }
+}
+@keyframes studioType {
+  50% {
+    transform: translateY(-3px);
+    filter: brightness(1.25);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-studio='Akıcı']:not([data-studio-rest], [data-mods-no-anim]) {
+    .StudioDigit,
+    .TimelineFloatingHeader--visible > div:first-child {
+      animation: studioCount var(--studio-speed) var(--studio-curve);
+    }
+    .Waveform__bar--active {
+      animation: studioVoice var(--studio-speed) ease-out;
+    }
+    .module-message__typing-avatar {
+      animation: studioType 1.1s ease-in-out infinite;
+    }
+    .module-message__typing-avatar:nth-child(2n) {
+      animation-delay: -0.33s;
+    }
+    .module-message__typing-avatar:nth-child(3n) {
+      animation-delay: -0.66s;
+    }
+    .LayoutTarget .NavTabs__ItemButton {
+      transform: scale(0.76);
+      transition: transform 0.16s ease-out;
+    }
+    .LayoutTarget {
+      box-shadow: inset 0 3px var(--axo-color-label-accent);
+    }
+  }
+}
+html[data-studio-theme='sahil'] .ConversationView__timeline {
+  background-image: radial-gradient(
+    ellipse at 50% 0,
+    transparent 66%,
+    #649eab26 67% 70%,
+    transparent 71%
+  );
+  background-size: 50px 18px;
+}
+html[data-studio-theme='buzlu-cam'] .ModsPage__Rail,
+html[data-studio-theme='buzlu-cam'] .ModsDrawer {
+  background-color: color-mix(
+    in srgb,
+    var(--axo-color-surface-secondary) 88%,
+    transparent
+  );
+  backdrop-filter: blur(18px);
+}
+
+html[data-studio-asleep] .NavTabs__Container {
+  content-visibility: hidden;
+  * {
+    animation-play-state: paused !important;
+  }
+}
+
+.StudioTabMark {
+  position: fixed;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 10px;
+  background: var(--axo-color-fill-primary-pressed);
+  z-index: 1;
+}
+html[data-studio-theme='aksamustu'] .ConversationView__timeline--container {
+  background-color: color-mix(
+    in srgb,
+    #ffe9dc var(--studio-warmth, 0%),
+    #d6e9fc
+  ) !important;
+  transition: background-color 1.2s ease;
+}
+html[data-studio-theme='aksamustu']
+  .dark-theme
+  .ConversationView__timeline--container {
+  background-color: color-mix(
+    in srgb,
+    #382228 var(--studio-warmth, 0%),
+    #132c46
+  ) !important;
+}
+
+.StudioCover {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  background: var(--axo-color-surface-primary, #121b29);
+  color: var(--axo-color-label-accent, #66bbff);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  cursor: pointer;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.StudioCover small {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--axo-color-label-secondary, #9ba6b5);
+  text-align: center;
+}
+
+.StudioRecipient {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--axo-color-surface-secondary);
+  color: var(--axo-color-label-primary);
+  div {
+    display: grid;
+    gap: 3px;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+  img {
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  button {
+    cursor: pointer;
+    background: var(--axo-color-fill-accent);
+    color: var(--axo-color-label-primary-oncolor);
+    padding: 8px 14px;
+    border: 0;
+    border-radius: 12px;
+  }
+}
+
+.StudioConfirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 8px 16px;
+  font-size: 14px;
+  button {
+    color: var(--axo-color-label-accent);
+    padding: 6px 10px;
+    border-radius: 10px;
+    border: 1px solid currentColor;
+    background: transparent;
+    cursor: pointer;
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+html:is([data-studio='Akıcı'], [data-studio='Sade']) .AudioCapture button {
+  touch-action: none;
+}
+html[data-studio-mic] {
+  user-select: none;
+  cursor: grabbing;
+}
+.StudioMicLock {
+  position: fixed;
+  translate: -50% calc(-100% - 8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  z-index: 2147483000;
+  color: var(--axo-color-label-primary);
+  font-size: 13px;
+  line-height: 1.4;
+  opacity: calc(1 - var(--studio-cancel, 0) * 0.6);
+}
+.StudioMicLock__lock {
+  display: grid;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  font-size: 20px;
+  border-radius: 50%;
+  background: var(--axo-color-fill-primary);
+  translate: 0 calc(var(--studio-lock, 0) * -12px);
+}
+.StudioMicLock__hint {
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--axo-color-fill-primary);
+}
+.StudioMicLock--locked .StudioMicLock__lock {
+  background: var(--axo-color-fill-accent);
+  color: var(--axo-color-label-primary-oncolor);
+}
+.StudioAvatarGhost {
+  position: fixed !important;
+  margin: 0 !important;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+@keyframes studioPlayerIn {
+  from {
+    opacity: 0;
+    translate: 0 -100%;
+  }
+}
+@keyframes studioTransfer {
+  from {
+    scale: 0.65;
+    clip-path: circle(35%);
+    rotate: -25deg;
+  }
+  to {
+    scale: 1;
+    clip-path: circle(75%);
+    rotate: 0deg;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-studio='Akıcı']:not([data-studio-rest], [data-mods-no-anim]) {
+    .StudioMicLock__lock,
+    .StudioTransferDone {
+      animation: studioTransfer var(--studio-speed) var(--studio-curve);
+    }
+    .StudioMicLock__lock {
+      transition: background-color var(--studio-speed) ease-out;
+    }
+    .MiniPlayer--flow {
+      animation: studioPlayerIn var(--studio-speed) var(--studio-curve);
+    }
+    .module-message__typing-avatar {
+      border-radius: 50%;
+      box-shadow: 0 0 0 2px var(--axo-color-label-accent);
+    }
+    .module-message__typing-avatar:nth-child(2n) {
+      box-shadow: 0 0 0 2px #219b80;
+      animation-duration: 1.35s;
+    }
+    .module-message__typing-avatar:nth-child(3n) {
+      box-shadow: 0 0 0 2px #d48238;
+      animation-duration: 1.55s;
+    }
+  }
+}
+
+.StudioPin,
+.StudioSide {
+  display: none;
+}
+@media (min-width: 1150px) {
+  .StudioSide,
+  .StudioPin {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    color: var(--axo-color-label-primary);
+    background: var(--axo-color-fill-primary);
+    font-size: 14px;
+    border: 0;
+    border-inline-start: 1px solid
+      color-mix(in srgb, currentColor 15%, transparent);
+  }
+  .StudioSide {
+    flex: 0 0 clamp(250px, 23vw, 380px);
+    overflow: auto;
+    padding: 16px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+  }
+  .StudioSide textarea {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border-radius: 12px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    resize: vertical;
+  }
+  .StudioPin,
+  .StudioSide button {
+    cursor: pointer;
+    color: var(--axo-color-label-accent);
+    padding: 10px;
+  }
+  .StudioPin {
+    writing-mode: vertical-rl;
+    justify-content: center;
+  }
+  .StudioSide button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+}
+
+.StudioCollapse {
+  position: fixed;
+  pointer-events: none;
+  transform-origin: top;
+  background: color-mix(
+    in srgb,
+    var(--axo-color-label-accent) 18%,
+    transparent
+  );
+  border-radius: 12px;
+  z-index: 3;
+}
+html[data-studio-present] .StudioSide,
+html[data-studio-present] .StudioPin {
+  display: none;
+}
+
+// 187: bellek bütçesi aşılınca ekrandan uzak görsellerin çizimi atlanır.
+// .module-image genişlik/yüksekliği satır içi verilir; yerleşim değişmez.
+[data-studio-offscreen] {
+  content-visibility: hidden;
+}
+
+@media (min-width: 1150px) {
+  .StudioSide__History {
+    flex: 1 1 auto;
+    min-height: 160px;
+    max-height: 55vh;
+    overflow-y: auto;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .StudioSide__Row {
+    align-self: flex-start;
+    max-width: 90%;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    white-space: pre-wrap;
+  }
+  .StudioSide__Row--outgoing {
+    align-self: flex-end;
+    background: color-mix(
+      in srgb,
+      var(--axo-color-label-accent) 18%,
+      transparent
+    );
+  }
+}
+
+// 103. Sürükle-bırak sıralama (Akıcı veya Sade).
+html:is([data-studio='Akıcı'], [data-studio='Sade']) {
+  .module-left-pane .module-conversation-list img,
+  .ModsChatlistFolders img {
+    -webkit-user-drag: none;
+  }
+  [data-studio-dragging] {
+    position: relative;
+    z-index: 2;
+    user-select: none;
+    cursor: grabbing;
+    filter: drop-shadow(0 4px 10px rgb(0 0 0 / 22%));
+  }
+}
+.StudioLive {
+  position: fixed;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// 118. Sade profil: Signal'in kendi CSS geçişleri ve yumuşak kaydırması da
+// anında biter (okundu tiki hariç). JS yay animasyonları useReducedMotion
+// kancasıyla, JS kaydırmaları motion.dom.ts'teki sarmalayıcıyla susar.
+html[data-studio='Sade'] {
+  scroll-behavior: auto !important;
+  *:not(.module-message__metadata__status-icon--read),
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}

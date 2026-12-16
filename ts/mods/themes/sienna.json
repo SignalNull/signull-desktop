@@ -1,0 +1,43 @@
+{
+  "name": "Siena",
+  "author": "signal-mods",
+  "light": {
+    "background": "#F3EDE2",
+    "surface": "#FFFDF7",
+    "header": "#FFFDF7",
+    "headerText": "#39291E",
+    "text": "#39291E",
+    "secondaryText": "#745B48",
+    "accent": "#96411E",
+    "incomingBubble": "#FFFDF7",
+    "incomingText": "#39291E",
+    "incomingMeta": "#745B48",
+    "incomingLink": "#96411E",
+    "outgoingBubble": "#88401F",
+    "outgoingText": "#FFFFFF",
+    "outgoingMeta": "#FFE2CF",
+    "outgoingLink": "#FFFFFF"
+  },
+  "dark": {
+    "background": "#1D1916",
+    "surface": "#28211D",
+    "header": "#28211D",
+    "headerText": "#FFF3E6",
+    "text": "#FFF3E6",
+    "secondaryText": "#D3BDAA",
+    "accent": "#FFAF7F",
+    "incomingBubble": "#372E28",
+    "incomingText": "#FFF3E6",
+    "incomingMeta": "#D3BDAA",
+    "incomingLink": "#FFAF7F",
+    "outgoingBubble": "#EBAB7D",
+    "outgoingText": "#321D10",
+    "outgoingMeta": "#623B21",
+    "outgoingLink": "#552708"
+  },
+  "radius": {
+    "bubble": 16,
+    "tail": 6
+  },
+  "density": "normal"
+}

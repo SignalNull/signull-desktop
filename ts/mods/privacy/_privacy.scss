@@ -1,0 +1,66 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// 'privacy' grubu stilleri. Bkz. ts/mods/AGENTS.md
+
+.ModsDeletedCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-style: normal;
+}
+
+.ModsDeletedCopy__Label {
+  font-size: 12px;
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.ModsDeletedCopy__Body {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.ModsDeletedCopy__Attachment {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.ModsLastActivity {
+  overflow: hidden;
+  color: var(--axo-color-label-secondary);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ModsPrivacy__Row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ModsPrivacy__List,
+.ModsPrivacy__Events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ModsPrivacy__List {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.ModsPrivacy__Contact {
+  display: flex;
+  flex-direction: column;
+}
+
+.ModsPrivacy__Events {
+  color: var(--axo-color-label-secondary);
+  font-size: 13px;
+}

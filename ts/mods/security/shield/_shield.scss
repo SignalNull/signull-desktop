@@ -1,0 +1,70 @@
+// SPDX-License-Identifier: AGPL-3.0-only
+
+// "Gizlilik kalkanı" stilleri (ts/mods/security/shield/).
+
+.ModsShield__Item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ModsShield__Actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ModsShield__Score {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+// 16: odak dışında bulanık; 17: tamamen örtülü; 176: paylaşımda sohbetler.
+// Kilit ekranı ve diyaloglar #app-container dışında, etkilenmez.
+html.ModsShield--blur #app-container,
+html.ModsShield--share .Inbox {
+  filter: blur(16px);
+}
+
+html.ModsShield--cover #app-container {
+  visibility: hidden;
+}
+
+// 69/71: sohbet başlığının altındaki uyarı şeridi.
+.ModsShield__Banner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 16px;
+  background: var(--axo-color-fill-destructive-tint, #fde7e6);
+  color: var(--axo-color-label-primary, #000);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ModsShield__BannerLine {
+  margin: 0;
+}
+
+// 18/81/84/191: sağ alt göstergeler.
+.ModsShield__Indicators {
+  position: fixed;
+  inset-block-end: 72px;
+  inset-inline-end: 16px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  pointer-events: none;
+}
+
+.ModsShield__Pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--axo-color-fill-destructive, #d92d20);
+  color: var(--axo-color-label-primary-oncolor, #fff);
+  font-size: 12px;
+  font-weight: 600;
+}
