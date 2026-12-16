@@ -10,6 +10,7 @@ import {
   chooseInviteProfile,
   isAccountSetup,
   reportBrokenInvite,
+  routeCaptcha,
 } from '../ts/mods/profiles.main.ts';
 import { isModDevToolsAllowed } from '../ts/mods/devtools/devtools.main.ts';
 import { modStyleLoadingWindow } from '../ts/mods/appearance/layout/power.main.ts';
@@ -3284,6 +3285,8 @@ function handleSignalRoute(
   } else if (route.key === 'cancelPresenting') {
     mainWindow.webContents.send('cancel-presenting');
   } else if (route.key === 'captcha') {
+    // MOD HOOK: captcha'yı bekleyen profil sürecine ilet (bkz. ts/mods/profiles.main.ts)
+    if (routeCaptcha(route.args.captchaId)) return;
     challengeHandler.handleCaptcha(route.args.captchaId);
     // Show window after handling captcha
     showWindow();

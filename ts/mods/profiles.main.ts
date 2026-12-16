@@ -7,7 +7,13 @@
 // dosyasına yazar; diğer profiller bu klasörü izleyip yan panelde gösterir.
 import { randomUUID } from 'node:crypto';
 import { spawn } from 'node:child_process';
-import { mkdirSync, readFileSync, watch, writeFileSync } from 'node:fs';
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  watch,
+  writeFileSync,
+} from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
@@ -141,8 +147,62 @@ let self = {
   focusedAt: 0,
 };
 
+// Bu süreçte Signal'in captcha isteği (kayıt veya hız sınırı) yanıt bekliyor.
+let captchaWaiting = false;
+
 function writeSelf(): void {
-  writeFileSync(selfPath(), JSON.stringify(self));
+  writeFileSync(selfPath(), JSON.stringify({ ...self, captchaWaiting }));
+}
+
+/**
+ * Windows signalcaptcha:// bağlantısını hep profilsiz süreci açarak verir;
+ * captcha ise kaydı yürüten profil sürecinde bekleniyor. Burada bekleyen istek
+ * yoksa ve başka bir açık profil bekliyorsa bağlantıyı ona iletir.
+ * true: iletildi, bu süreç işlemesin.
+ */
+export function routeCaptcha(captchaId: string): boolean {
+  if (captchaWaiting) {
+    captchaWaiting = false;
+    writeSelf();
+    return false;
+  }
+  let target: { id: string; focusedAt: number } | undefined;
+  try {
+    for (const file of readdirSync(sharedDir())) {
+      const id = file.slice(0, -'.json'.length);
+      if (
+        !file.endsWith('.json') ||
+        id === selfId ||
+        (id !== DEFAULT_PROFILE && !PROFILE_NAME_PATTERN.test(id))
+      ) {
+        continue;
+      }
+      const raw = JSON.parse(
+        readFileSync(join(sharedDir(), file), 'utf8')
+      ) as Partial<ProfileInfo> & { captchaWaiting?: unknown };
+      const focusedAt = typeof raw.focusedAt === 'number' ? raw.focusedAt : 0;
+      if (
+        raw.captchaWaiting === true &&
+        isAlive(raw.pid ?? null) &&
+        (!target || focusedAt > target.focusedAt)
+      ) {
+        target = { id, focusedAt };
+      }
+    }
+  } catch {
+    return false;
+  }
+  if (!target) return false;
+  // Hedefin tek-örnek kilidi bağlantıyı çalışan sürece iletir
+  // (app/main.main.ts second-instance -> captcha yolu).
+  const child = spawn(
+    process.execPath,
+    [...profileArgs(target.id), `signalcaptcha://${captchaId}`],
+    { detached: true, stdio: 'ignore', env: inheritedEnv }
+  );
+  child.once('error', () => undefined);
+  child.unref();
+  return true;
 }
 
 function isAlive(pid: number | null): boolean {
@@ -481,6 +541,10 @@ export const profilesMod: Mod = {
   id: 'profiles',
   start() {
     repairLoginItems();
+    ipcMain.on('challenge:request', () => {
+      captchaWaiting = true;
+      writeSelf();
+    });
     mkdirSync(sharedDir(), { recursive: true });
     try {
       self = {
