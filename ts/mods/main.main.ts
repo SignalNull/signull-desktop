@@ -4,6 +4,8 @@
 // Main process modları. Yeni mod: dosyasını ts/mods/ altına koy, buraya ekle.
 // profile.main.ts ilk import kalmalı (userData'yı Signal okumadan ayarlar).
 import './profile.main.ts';
+// Açılış izi profile.main.ts'den hemen sonra: veri klasörü ayarlanmış olur.
+import './core/startup.main.ts';
 import { app } from 'electron';
 
 import { withPermissionGate, permissionKey } from './core/permissions.std.ts';

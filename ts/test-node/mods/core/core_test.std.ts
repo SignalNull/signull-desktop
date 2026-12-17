@@ -24,6 +24,7 @@ import {
   parseProxyUrl,
   pickPortableSettings,
   validateSettingsImport,
+  shouldRecoverStartup,
 } from '../../../mods/core/core.std.ts';
 import { permissionCard } from '../../../mods/core/permissions.std.ts';
 import { SignalService as Proto } from '../../../protobuf/index.std.ts';
@@ -399,5 +400,23 @@ describe('mods/core', () => {
         'timeout'
       );
     });
+  });
+});
+
+describe('mods/core startup recovery', () => {
+  const base = {
+    loaded: false,
+    recovered: false,
+    settingUp: false,
+    packaged: true,
+  };
+  it('tamamlanmayan açılışı bir kez kurtarır', () => {
+    assert.isTrue(shouldRecoverStartup(base));
+    assert.isFalse(shouldRecoverStartup({ ...base, loaded: true }));
+    assert.isFalse(shouldRecoverStartup({ ...base, recovered: true }));
+  });
+  it('kurulumdaki yeni hesaba ve geliştirmeye dokunmaz', () => {
+    assert.isFalse(shouldRecoverStartup({ ...base, settingUp: true }));
+    assert.isFalse(shouldRecoverStartup({ ...base, packaged: false }));
   });
 });

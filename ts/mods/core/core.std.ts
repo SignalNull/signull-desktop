@@ -620,3 +620,16 @@ export function switchState(
   if (s.now - s.since >= (s.timeoutMs ?? SWITCH_TIMEOUT_MS)) return 'timeout';
   return 'wait';
 }
+
+/**
+ * Açılış tamamlanmadıysa bir kez yeniden başlatılır. Kurulumu süren yeni hesap
+ * (QR/telefon ekranında beklemesi normal) ve geliştirme çalışması hariç.
+ */
+export function shouldRecoverStartup(s: {
+  loaded: boolean;
+  recovered: boolean;
+  settingUp: boolean;
+  packaged: boolean;
+}): boolean {
+  return !s.loaded && !s.recovered && !s.settingUp && s.packaged;
+}
